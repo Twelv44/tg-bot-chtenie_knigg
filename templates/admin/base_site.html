@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | Дневник чтения{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'diary/admin.css' %}">{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">▥ Личный дневник чтения</a></div>{% endblock %}
+{% block nav-global %}{% if user.is_active and user.is_staff %}<a class="diary-dashboard-link" href="{% url 'dashboard' %}">Обзор активности ↗</a>{% endif %}{% endblock %}

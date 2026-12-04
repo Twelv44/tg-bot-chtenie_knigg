@@ -1,0 +1,19 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<div class="library-admin-home">
+  <p class="library-admin-intro">Выберите, с чем хотите поработать.</p>
+  <div class="library-admin-sections">
+  {% for app in app_list %}{% if app.app_label == 'diary' %}{% for model in app.models %}
+    {% if model.object_name == 'Book' or model.object_name == 'Reader' or model.object_name == 'Quote' or model.object_name == 'Entry' %}
+    <section class="library-admin-card">
+      <h2>{% if model.object_name == 'Book' %}Книги{% elif model.object_name == 'Reader' %}Читатели{% elif model.object_name == 'Quote' %}Цитаты{% else %}Прогресс чтения{% endif %}</h2>
+      <p>{% if model.object_name == 'Book' %}Добавить книгу, изменить описание или файл.{% elif model.object_name == 'Reader' %}Найти читателя и управлять доступом.{% elif model.object_name == 'Quote' %}Посмотреть цитаты и заметки читателей.{% else %}Посмотреть книги читателей, страницы и статусы.{% endif %}</p>
+      <div class="library-admin-actions">{% if model.admin_url %}<a href="{{ model.admin_url }}">Открыть →</a>{% endif %}{% if model.add_url %}<a href="{{ model.add_url }}" class="addlink">Добавить</a>{% endif %}</div>
+    </section>
+    {% endif %}
+  {% endfor %}{% endif %}{% endfor %}
+  </div>
+  <details class="library-admin-more"><summary>Все разделы и настройки</summary>{{ block.super }}</details>
+</div>
+{% endblock %}
+{% block sidebar %}{% endblock %}

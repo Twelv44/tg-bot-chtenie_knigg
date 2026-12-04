@@ -1,0 +1,5 @@
+{% extends 'diary/panel/base.html' %}{% block content %}
+<div data-live data-mode="overview" data-endpoint="{% url 'panel_api' %}">{% include 'diary/panel/live.html' %}<div id="live-summary">{% include 'diary/panel/summary.html' %}</div>
+<section class="panel"><h2>Активность за 14 дней</h2><div class="chart">{% for item in chart %}<div class="column"><div class="bar" style="height:{{ item.height|stringformat:'.0f' }}%" title="{{ item.day|date:'d.m' }}: {{ item.count }}"><span>{{ item.count }}</span></div><small>{{ item.day|date:'d.m' }}</small></div>{% endfor %}</div></section>
+<section class="panel"><div class="section-heading"><h2>Лента действий</h2><a href="{% url 'panel_events' %}">Весь журнал →</a></div><div id="live-events">{% include 'diary/panel/event_rows.html' %}</div></section></div>
+{% endblock %}

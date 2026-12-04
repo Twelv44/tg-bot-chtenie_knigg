@@ -1,0 +1,94 @@
+/* Shared violet palette for Django Admin, including its login and dark mode. */
+:root, html[data-theme="light"] {
+  --primary: #7146b8;
+  --secondary: #3e235f;
+  --accent: #eee1ff;
+  --primary-fg: #ffffff;
+  --body-fg: #342645;
+  --body-bg: #f7f4fc;
+  --body-quiet-color: #70627f;
+  --body-medium-color: #5d4d6d;
+  --body-loud-color: #28163f;
+  --header-color: #eee1ff;
+  --header-branding-color: #ffffff;
+  --header-bg: #3e235f;
+  --header-link-color: #ffffff;
+  --breadcrumbs-fg: #f0e7ff;
+  --breadcrumbs-link-fg: #ffffff;
+  --breadcrumbs-bg: #6b479d;
+  --link-fg: #7146b8;
+  --link-hover-color: #4b2383;
+  --link-selected-fg: #4b2383;
+  --hairline-color: #ece5f5;
+  --border-color: #dcd0ed;
+  --darkened-bg: #efe9f7;
+  --selected-bg: #e6daf5;
+  --selected-row: #f0e6ff;
+  --button-fg: #ffffff;
+  --button-bg: #7146b8;
+  --button-hover-bg: #5b349b;
+  --default-button-bg: #583289;
+  --default-button-hover-bg: #3e235f;
+  --close-button-bg: #776786;
+  --close-button-hover-bg: #594669;
+  --object-tools-fg: #ffffff;
+  --object-tools-bg: #7146b8;
+  --object-tools-hover-bg: #583289;
+}
+html[data-theme="dark"] {
+  --primary: #a47bd6;
+  --secondary: #3e235f;
+  --accent: #eee1ff;
+  --primary-fg: #ffffff;
+  --body-fg: #ece3f5;
+  --body-bg: #1e1529;
+  --body-quiet-color: #b7a8c9;
+  --body-medium-color: #cbbcdc;
+  --body-loud-color: #ffffff;
+  --header-color: #eee1ff;
+  --header-branding-color: #ffffff;
+  --header-bg: #36204f;
+  --header-link-color: #ffffff;
+  --breadcrumbs-bg: #50306f;
+  --breadcrumbs-fg: #eee1ff;
+  --breadcrumbs-link-fg: #ffffff;
+  --link-fg: #c4a0f2;
+  --link-hover-color: #e2caff;
+  --link-selected-fg: #e2caff;
+  --hairline-color: #3d2c50;
+  --border-color: #594169;
+  --darkened-bg: #291d38;
+  --selected-bg: #49315f;
+  --selected-row: #3b2653;
+  --button-bg: #7950b1;
+  --button-hover-bg: #9064c9;
+  --default-button-bg: #7950b1;
+  --default-button-hover-bg: #9064c9;
+  --object-tools-bg: #7950b1;
+  --object-tools-hover-bg: #9064c9;
+}
+#header { min-height: 56px; gap: 18px; }
+#site-name { font-size: 23px; font-weight: 600; }
+.diary-dashboard-link { padding: 9px 13px; border: 1px solid #b99bd3; border-radius: 7px; }
+.module { border: 1px solid var(--hairline-color); border-radius: 9px; overflow: hidden; }
+.module h2, .module caption, .inline-group h2 { background: var(--primary); }
+.button, input[type="submit"], input[type="button"], .submit-row input { border-radius: 7px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #a880dc; outline-offset: 2px; }
+.login #container { border-radius: 14px; box-shadow: 0 15px 45px #3e235f18; }
+.login #header { padding: 22px; }
+@media (max-width: 767px) { #site-name { font-size: 18px; } .diary-dashboard-link { font-size: 12px; } }
+
+/* Keep everyday administration in four clear entry points. */
+.dashboard #content { max-width: 1100px; width: auto; }
+.dashboard #content-main { float: none; width: 100%; }
+.library-admin-intro { color: var(--body-quiet-color); margin: 0 0 24px; }
+.library-admin-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.library-admin-card { border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; background: var(--darkened-bg); }
+.library-admin-card h2 { font-size: 20px; margin: 0 0 10px; color: var(--body-loud-color); }
+.library-admin-card p { color: var(--body-quiet-color); margin: 0 0 24px; line-height: 1.6; }
+.library-admin-actions { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+.library-admin-actions a { font-weight: 600; }
+.library-admin-more { margin-top: 30px; }
+.library-admin-more > summary { cursor: pointer; padding: 14px 0; color: var(--link-fg); }
+.library-admin-more #content-main { margin-top: 16px; }
+@media (max-width: 600px) { .library-admin-sections { grid-template-columns: 1fr; } .library-admin-card { padding: 20px; } }

@@ -1,0 +1,13 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }} · Читатель</title><link rel="stylesheet" href="{% static 'diary/panel.css' %}"><script defer src="{% static 'diary/panel.js' %}"></script></head>
+<body><aside><a class="brand" href="/">▥ Читатель</a><p>Управление книжным сообществом</p><nav aria-label="Разделы панели">
+{% if perms.diary.view_reader and perms.diary.view_activity %}<a href="/" {% if section == 'overview' %}aria-current="page"{% endif %}>Обзор</a>{% endif %}
+{% if perms.diary.view_activity %}<a href="{% url 'panel_events' %}" {% if section == 'events' %}aria-current="page"{% endif %}>Журнал действий</a>{% endif %}
+{% if perms.diary.view_reader %}<a href="{% url 'panel_users' %}" {% if section == 'users' %}aria-current="page"{% endif %}>Пользователи</a>{% endif %}
+{% if perms.diary.view_book %}<a href="/admin/diary/book/">Книги</a>{% endif %}<details class="nav-more" {% if section == 'system' %}open{% endif %}><summary>Дополнительно</summary>
+{% if perms.diary.view_activity %}<a href="{% url 'panel_system' %}" {% if section == 'system' %}aria-current="page"{% endif %}>Системные события</a>{% endif %}
+<a href="/admin/">Все данные и настройки ↗</a></details></nav>
+<div class="account"><span>{{ request.user.username }}</span><form method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button class="quiet">Выйти</button></form></div></aside>
+<main><header><div><span class="eyebrow">ПАНЕЛЬ АДМИНИСТРАТОРА</span><h1>{{ title }}</h1></div><span class="timezone">Время · Минск</span></header>
+{% for message in messages %}<p role="status" class="notice">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}<footer>Читатель · Действия администратора сохраняются в журнале</footer></main></body></html>
